@@ -1,8 +1,9 @@
 import json
+import os
 from pathlib import Path
 
-from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand
+from django.core.management import call_command
 
 from portfolio.models import (
     Achievement,
@@ -129,20 +130,8 @@ class Command(BaseCommand):
         for row in data["achievements"]:
             Achievement.objects.create(**row)
 
-        user, created = User.objects.get_or_create(
-            username="maruf",
-            defaults={"email": data["profile"]["email"], "is_staff": True},
-        )
-        if created:
-            user.set_password(options["admin_password"])
-            user.is_superuser = True
-            user.save()
-            self.stdout.write(
-                self.style.SUCCESS(
-                    f"Admin user created: maruf / {options['admin_password']}"
-                )
-            )
-        else:
-            self.stdout.write("Admin user maruf already exists (unchanged).")
+        if not os.getenv("SEED_ADMIN_PASSWORD"):
+            os.environ["SEED_ADMIN_PASSWORD"] = options["admin_password"]
+        call_command("sync_admin_user")
 
         self.stdout.write(self.style.SUCCESS("Portfolio seeded from seed_data.json"))
