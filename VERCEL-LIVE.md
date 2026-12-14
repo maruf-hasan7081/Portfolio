@@ -4,7 +4,7 @@
 
 1. [Blueprint deploy](https://dashboard.render.com/blueprint/new?repo=https://github.com/maruf-hasan7081/Portfolio) → service `portfolio-api`
 2. **Environment**: `SEED_ADMIN_PASSWORD` (admin `maruf`), optional `EMAIL_HOST_PASSWORD`
-3. Copy service URL → test: `https://YOUR-SERVICE.onrender.com/api/v1/health/`
+3. **Live API:** `https://portfolio-api-7tdv.onrender.com` — test: `/api/v1/health/`
 
 After first successful deploy, set `PORTFOLIO_SEED_ON_DEPLOY=0` in Render if you edit content only in admin.
 

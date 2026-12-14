@@ -6,7 +6,7 @@ Frontend: **https://maruf-hasan-chowdhury-profile.netlify.app**
 
 1. Open: [Deploy Blueprint from GitHub](https://dashboard.render.com/blueprint/new?repo=https://github.com/maruf-hasan7081/Portfolio)
 2. Connect GitHub if asked → deploy `portfolio-api`
-3. After first deploy, open the service → copy the URL (e.g. `https://portfolio-api-xxxx.onrender.com`)
+3. **Live:** `https://portfolio-api-7tdv.onrender.com`
 4. **Environment** → add:
    - `DJANGO_ALLOWED_HOSTS` = `portfolio-api-xxxx.onrender.com` (your hostname only)
    - `SEED_ADMIN_PASSWORD` = strong password (admin user `maruf`)
