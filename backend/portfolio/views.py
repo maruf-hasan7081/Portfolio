@@ -204,6 +204,24 @@ def portfolio_bundle(request):
 
 @api_view(["GET"])
 @permission_classes([permissions.AllowAny])
+def api_root(request):
+    base = request.build_absolute_uri("/").rstrip("/")
+    return Response(
+        {
+            "service": "portfolio-api",
+            "status": "ok",
+            "message": "API is running. Open an endpoint below (not this host root in a browser tab without a path).",
+            "endpoints": {
+                "health": f"{base}/api/v1/health/",
+                "portfolio": f"{base}/api/v1/portfolio/",
+                "admin": f"{base}/admin/",
+            },
+        }
+    )
+
+
+@api_view(["GET"])
+@permission_classes([permissions.AllowAny])
 def health(request):
     return Response({"status": "ok"})
 

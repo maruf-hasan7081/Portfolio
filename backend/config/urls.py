@@ -20,7 +20,10 @@ from django.urls import include, path
 from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.static import serve
 
+from portfolio.views import api_root
+
 urlpatterns = [
+    path("", api_root),
     path("admin/", admin.site.urls),
     path("api/v1/", include("portfolio.urls")),
 ]
