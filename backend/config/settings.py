@@ -191,6 +191,11 @@ else:
         "http://localhost:3000",
     ]
 
+if os.getenv("RENDER") or _render_host:
+    CORS_ALLOWED_ORIGIN_REGEXES = [
+        r"^https://[\w\-\.]+\.vercel\.app$",
+    ]
+
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.AllowAny",
