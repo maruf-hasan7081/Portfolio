@@ -33,3 +33,4 @@ Thumbs.db
 *.swp
 # Local Netlify folder
 .netlify
+.vercel

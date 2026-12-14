@@ -1,4 +1,10 @@
+import os
+
 from django.db import models
+
+
+def _public_frontend_base() -> str:
+    return os.getenv("PUBLIC_FRONTEND_URL", "").strip().rstrip("/")
 
 
 class Profile(models.Model):
@@ -55,7 +61,15 @@ class Profile(models.Model):
                 return request.build_absolute_uri(url)
             return url
         if self.cv_pdf_url:
-            return self.cv_pdf_url
+            raw = self.cv_pdf_url.strip()
+            if raw.startswith("/") and not raw.startswith("/media/cv/"):
+                base = _public_frontend_base()
+                if base:
+                    return f"{base}{raw}"
+            return raw
+        base = _public_frontend_base()
+        if base:
+            return f"{base}/media/MARUF_HASAN_CHOWDHURY-CV.pdf"
         return "/media/MARUF_HASAN_CHOWDHURY-CV.pdf"
 
     def resolve_video_cv_url(self, request=None):
@@ -64,7 +78,12 @@ class Profile(models.Model):
             if request:
                 return request.build_absolute_uri(url)
             return url
-        return self.video_cv_url or ""
+        raw = (self.video_cv_url or "").strip()
+        if raw.startswith("/"):
+            base = _public_frontend_base()
+            if base:
+                return f"{base}{raw}"
+        return raw
 
 
 class ProfileDevSkill(models.Model):

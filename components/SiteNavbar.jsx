@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { NAV_LINKS, PERSONAL_INFO_PATH } from "@/lib/navLinks";
+import { resolveMediaUrl } from "@/lib/resolveMediaUrl";
 
 export default function SiteNavbar({ profile, active = "home" }) {
   const [current, setCurrent] = useState("#home");
@@ -92,7 +93,7 @@ export default function SiteNavbar({ profile, active = "home" }) {
 
         <div className="nav-actions">
           {profile.cv_pdf_url ? (
-            <a className="btn cv-button" href={profile.cv_pdf_url} download aria-label="Download CV" title="Download CV">
+            <a className="btn cv-button" href={resolveMediaUrl(profile.cv_pdf_url)} download aria-label="Download CV" title="Download CV">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
               <span>Download CV</span>
             </a>

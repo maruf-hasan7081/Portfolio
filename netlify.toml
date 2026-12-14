@@ -9,9 +9,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
-  # Set in Netlify UI after Render API is live:
-  # NEXT_PUBLIC_API_URL = https://YOUR-API.onrender.com
-  # Or same-origin proxy (uncomment redirects below + use your Netlify URL as API_BASE).
+  NEXT_PUBLIC_API_URL = "https://portfolio-api-7tdv.onrender.com"
+  NEXT_PUBLIC_SITE_URL = "https://maruf-hasan-chowdhury-profile.netlify.app"
+  API_BASE_URL = "https://portfolio-api-7tdv.onrender.com"
 
 [[headers]]
   for = "/media/*"

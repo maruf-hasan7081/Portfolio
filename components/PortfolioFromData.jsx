@@ -9,6 +9,7 @@ import ResumeViewer from "./ResumeViewer";
 import SiteNavbar from "./SiteNavbar";
 import { stringList } from "@/lib/formatList";
 import { HOME_NAV_LINKS, PERSONAL_INFO_PATH } from "@/lib/navLinks";
+import { resolveMediaUrl } from "@/lib/resolveMediaUrl";
 
 const PROJECT_FILTERS = [
   { key: "all", label: "All projects" },
@@ -49,6 +50,8 @@ export default function PortfolioFromData({ portfolio }) {
     projectFilter === "all" || project.category?.split(/\s+/).includes(projectFilter)
   ));
   const name = (profile.full_name || profile.site_name || "").trim();
+  const cvPdfUrl = resolveMediaUrl(profile.cv_pdf_url);
+  const videoCvUrl = resolveMediaUrl(profile.video_cv_url);
   const nameBreak = name.lastIndexOf(" ");
 
   return (
@@ -152,16 +155,20 @@ export default function PortfolioFromData({ portfolio }) {
 
           {(profile.show_resume_section !== false && profile.cv_pdf_url) || (profile.show_video_cv !== false && profile.video_cv_url) ? (
             <div className="cv-grid">
-              {profile.show_resume_section !== false && profile.cv_pdf_url && (
-                <ResumeViewer pdfUrl={profile.cv_pdf_url} title={profile.resume_section_title || "My Resume"} cacheVersion={profile.updated_at} />
+              {profile.show_resume_section !== false && cvPdfUrl && (
+                <ResumeViewer
+                  pdfUrl={cvPdfUrl}
+                  title={profile.resume_section_title || "My Resume"}
+                  cacheVersion={profile.updated_at}
+                />
               )}
-              {profile.show_video_cv !== false && profile.video_cv_url && (
+              {profile.show_video_cv !== false && videoCvUrl && (
                 <div id="video-cv" className="cv-panel">
                   <h3>{profile.video_cv_title || "Video CV"}</h3>
                   {profile.video_cv_subtitle && <p>{profile.video_cv_subtitle}</p>}
-                  <video key={`${profile.video_cv_url}-${profile.updated_at || ""}`} controls playsInline preload="none">
-                    <source src={profile.video_cv_url} type="video/mp4" />
-                    <a href={profile.video_cv_url}>Open video CV</a>
+                  <video key={`${videoCvUrl}-${profile.updated_at || ""}`} controls playsInline preload="metadata">
+                    <source src={videoCvUrl} type="video/mp4" />
+                    <a href={videoCvUrl}>Open video CV</a>
                   </video>
                 </div>
               )}

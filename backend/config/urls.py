@@ -28,11 +28,10 @@ urlpatterns = [
     path("api/v1/", include("portfolio.urls")),
 ]
 
-if settings.DEBUG:
-    urlpatterns += [
-        path(
-            "media/<path:path>",
-            xframe_options_exempt(serve),
-            {"document_root": settings.MEDIA_ROOT},
-        ),
-    ]
+urlpatterns += [
+    path(
+        "media/<path:path>",
+        xframe_options_exempt(serve),
+        {"document_root": settings.MEDIA_ROOT},
+    ),
+]
