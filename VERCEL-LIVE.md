@@ -10,6 +10,9 @@ After first successful deploy, set `PORTFOLIO_SEED_ON_DEPLOY=0` in Render if you
 
 ## 2. Vercel (Next.js)
 
+**Production:** https://portfolio-psi-mocha-30.vercel.app  
+**Project:** `maruf-hasan-chowdhurys-projects/portfolio` (linked via CLI / GitHub).
+
 1. [vercel.com/new](https://vercel.com/new) → Import `maruf-hasan7081/Portfolio`
 2. Framework: **Next.js** (default). Root: repository root. Build: `npm run build`
 3. **Environment variable** (Production + Preview):

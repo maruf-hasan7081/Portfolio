@@ -28,4 +28,4 @@ services:
       - key: CORS_ALLOWED_ORIGINS
         value: https://maruf-hasan-chowdhury-profile.netlify.app
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        value: https://maruf-hasan-chowdhury-profile.netlify.app
+        value: https://maruf-hasan-chowdhury-profile.netlify.app,https://portfolio-psi-mocha-30.vercel.app,https://portfolio-maruf-hasan-chowdhurys-projects.vercel.app
